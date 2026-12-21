@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Writes the generated part of a stack adapter (docs/GENERATOR.md): the property and event keys, the fluent
+       methods on Node<T> and the factory methods of ReactorComponent, read from the stack's assemblies with
+       MetadataLoadContext (nothing of the stack is loaded or run).
+       Run: dotnet run - -stack wpf|winforms|maui - -lib <folder> [- -lib <folder>] - -out <folder> -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Reflection.MetadataLoadContext" Version="10.0.1" />
+  </ItemGroup>
+
+</Project>

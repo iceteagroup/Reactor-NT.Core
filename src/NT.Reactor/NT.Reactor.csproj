@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The framework-neutral core of NT Reactor: components, state, the reconciler and keyed child lists. It is not a
+       package of its own: each stack repository has this repository as a submodule, and its adapter package
+       (IceTeaGroup.WinForms-NT.Reactor, IceTeaGroup.WPF-NT.Reactor, IceTeaGroup.MAUI-NT.Reactor) carries NT.Reactor.dll. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>false</IsPackable>
+    <Authors>Ice Tea Group</Authors>
+    <Product>NT Reactor</Product>
+    <Version Condition="'$(Version)' == ''">1.0.0-preview.1</Version>
+  </PropertyGroup>
+
+</Project>

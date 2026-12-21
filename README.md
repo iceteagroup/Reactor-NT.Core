@@ -1,0 +1,52 @@
+# NT Reactor
+
+NT Reactor lets you write a user interface as C# components with state. A component's `Render()` returns a tree of
+nodes, and a reconciler turns that tree into real controls, updating only what changed when the state changes.
+
+This repository holds the framework-neutral core. It is not published as a package of its own. Each stack repository
+has it as a git submodule at `src/Reactor/core`, and the stack's adapter package carries `NT.Reactor.dll`, the same way
+the PDF viewers carry PdfViewer-NT.Core:
+
+| Package | Stack | Repository |
+|---|---|---|
+| `IceTeaGroup.WinForms-NT.Reactor` | WinForms NT | iceteagroup/WinForms-NT, `src/Reactor` |
+| `IceTeaGroup.WPF-NT.Reactor` | WPF NT | iceteagroup/WPF-NT, `src/Reactor` |
+| `IceTeaGroup.MAUI-NT.Reactor` | MAUI NT | iceteagroup/MAUI-NT, `src/Reactor` |
+
+An application references only its stack's adapter package.
+
+```csharp
+using System.Windows.Controls.Reactor;   // WPF NT; System.Windows.Forms.Reactor or MauiNt.Reactor for the others
+
+sealed class Counter : ReactorComponent<Counter.Model>
+{
+    public sealed class Model { public int Count; }
+
+    public override VisualNode Render() =>
+        StackPanel().Children(
+            TextBlock().Text($"Clicked {State.Count} times"),
+            Button().Content("Click me").OnClick(_ => SetState(s => s.Count++)));
+}
+```
+
+## What is here
+
+- `src/NT.Reactor`: nodes, components with state and props, property, event and child-slot keys, the keyed-children
+  reconciler, batched renders (`ReactorRoot`) and hot reload (a `MetadataUpdateHandler` that re-renders every root).
+- `tests/NT.Reactor.Tests`: the reconciler and component tests, run against fake controls.
+- `tools/reactor-gen`: the generator that writes each adapter's property and event keys, fluent methods and factories
+  from the public API of the stack's published package. See [docs/GENERATOR.md](docs/GENERATOR.md).
+
+## Building
+
+```
+dotnet test tests/NT.Reactor.Tests
+```
+
+The stack adapters build this repository from their `src/Reactor/core` submodule
+(`git submodule update --init src/Reactor/core`). To move a stack to a newer core, update the submodule there and
+commit it.
+
+## License
+
+MIT. NT Reactor is an original implementation: it contains no code from MauiReactor, Comet or Microsoft.UI.Reactor.
