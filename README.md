@@ -1,4 +1,4 @@
-# NT Reactor
+# Reactor-NT.Core
 
 NT Reactor lets you write a user interface as C# components with state. A component's `Render()` returns a tree of
 nodes, and a reconciler turns that tree into real controls, updating only what changed when the state changes.
