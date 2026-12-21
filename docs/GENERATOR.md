@@ -41,3 +41,11 @@ dotnet run --project tools/reactor-gen -- --stack wpf|winforms|maui --lib <packa
   `TypeDescriptor` property descriptor at run time, and finally the value on a fresh instance.
 - Events: every public event whose delegate takes `(object sender, TArgs e)`. Handlers are given the typed control and
   the event args.
+
+## Controls outside the stack
+
+`reactor-gen` covers the stack's own controls. For an application's or a third-party library's controls, the source
+generator in `src/NT.Reactor.Generator` writes the same members at compile time from
+`[assembly: ReactorWrapper(typeof(...))]`, following the same rules. It finds the stack from the adapter the project
+references, and leaves members that a stack base class already has to the adapter's generated methods. See
+docs/REACTOR.md in each stack repository.

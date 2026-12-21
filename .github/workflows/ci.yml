@@ -1,8 +1,7 @@
 name: CI
 
+# Runs only when started by hand, like the stack repositories' workflows.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -15,5 +14,7 @@ jobs:
           dotnet-version: 10.0.x
       - name: Test
         run: dotnet test tests/NT.Reactor.Tests -c Release
-      - name: Build reactor-gen
-        run: dotnet build tools/reactor-gen -c Release
+      - name: Build reactor-gen and the source generator
+        run: |
+          dotnet build tools/reactor-gen -c Release
+          dotnet build src/NT.Reactor.Generator -c Release

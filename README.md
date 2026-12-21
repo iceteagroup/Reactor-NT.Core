@@ -33,6 +33,9 @@ sealed class Counter : ReactorComponent<Counter.Model>
 
 - `src/NT.Reactor`: nodes, components with state and props, property, event and child-slot keys, the keyed-children
   reconciler, batched renders (`ReactorRoot`) and hot reload (a `MetadataUpdateHandler` that re-renders every root).
+- `src/NT.Reactor.Generator`: the source generator for `[assembly: ReactorWrapper(typeof(...))]`, which writes the same
+  node methods for an application's own or third-party controls. The adapter packages carry it under
+  `analyzers/dotnet/cs`.
 - `tests/NT.Reactor.Tests`: the reconciler and component tests, run against fake controls.
 - `tools/reactor-gen`: the generator that writes each adapter's property and event keys, fluent methods and factories
   from the public API of the stack's published package. See [docs/GENERATOR.md](docs/GENERATOR.md).
