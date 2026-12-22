@@ -1,0 +1,13 @@
+# Reactor-NT.Core is built as the src/Reactor/core submodule of the stack repositories. root = true keeps their
+# .editorconfig, whose analyzer severities are made for their own code, from applying here.
+root = true
+
+[*]
+indent_style = space
+insert_final_newline = true
+
+[*.cs]
+indent_size = 4
+
+[*.{csproj,props,targets,yml,json}]
+indent_size = 2
