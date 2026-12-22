@@ -385,7 +385,7 @@ static Options ParseArgs(string[] args)
     return new Options(stackName, libs, Path.GetFullPath(output));
 }
 
-record Options(string Stack, List<string> Libs, string Out);
+sealed record Options(string Stack, List<string> Libs, string Out);
 
 sealed record Stack(
     string Name,
